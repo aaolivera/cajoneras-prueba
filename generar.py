@@ -10,7 +10,7 @@ fecha = lambda f: datetime.date.fromisoformat(f).strftime('%d/%m/%Y')
 metros = lambda cm: f'{cm / 100:.2f}'.replace('.', ',') + ' m'
 RANGOS = [(0, 60, 'Cajoneras angostas: hasta 60 cm de ancho'), (60, 90, 'Cajoneras medianas: de 61 a 90 cm de ancho'),
           (90, 130, 'Cajoneras anchas: de 91 a 130 cm de ancho'), (130, 9999, 'Cajoneras muy anchas: más de 130 cm')]
-filas = ''.join(f"<tr><td>{metros(p['ancho'])}<td>{e(p['nombre'])} ({e(p['marca'])})<td>{p['ancho']} × {p['alto']} × {p['profundidad']} cm<td>{p['cajones']}<td>{pesos(p['precio'])} al {fecha(p['fecha'])}<td><a href=\"{e(p['link'])}\">Ver en Mercado Libre</a></tr>\n" for p in P)
+filas = ''.join(f"<tr><td>{metros(p['ancho'])}<td>{e(p['nombre'])} ({e(p['marca'])})<td>{p['ancho']} × {p['alto']} × {p['profundidad']} cm<td>{p['cajones']}<td>{pesos(p['precio'])} al {fecha(p['fecha'])}<td><a href=\"{e(p['link'])}\">Ver en {e(p['tienda'])}</a></tr>\n" for p in P)
 fichas = ''
 for desde, hasta, titulo in RANGOS:
     grupo = [p for p in P if desde < p['ancho'] <= hasta]
@@ -19,8 +19,8 @@ for desde, hasta, titulo in RANGOS:
         fichas += f"""<article>
 <h3>{e(p['nombre'])} ({e(p['marca'])})</h3>
 <p><b>{pesos(p['precio'])}</b> <small>Precio al {fecha(p['fecha'])}. Puede haber cambiado.</small></p>
-<p>Entra en una pared libre de {metros(p['ancho'])} o más. Mide {p['ancho']} cm de ancho, {p['alto']} cm de alto y {p['profundidad']} cm de profundidad. Es de {e(p['material'])} y tiene {p['cajones']} cajones. {e(p['detalle'])}</p>
-<p>Comprar en Mercado Libre: <a href="{e(p['link'])}">{e(p['link'])}</a></p>
+<p>Entra en una pared libre de {metros(p['ancho'])} o más. Mide {p['ancho']} cm de ancho, {p['alto']} cm de alto y {p['profundidad']} cm de profundidad. {'Es de ' + e(p['material']) + ' y tiene' if p['material'] else 'Tiene'} {p['cajones']} cajones. {e(p['detalle'])}</p>
+<p>Comprar en {e(p['tienda'])}: <a href="{e(p['link'])}">{e(p['link'])}</a></p>
 </article>
 """
 html = f"""<!doctype html>
@@ -49,7 +49,7 @@ a {{ color:#0b6b57; overflow-wrap:anywhere; }} small {{ color:#5b6472; }}
 <li>Fijate que no tape enchufes ni choque con la puerta.</li>
 <li>Dejá lugar adelante para abrir los cajones y pararte: a la profundidad del mueble hay que sumarle la del cajón abierto.</li>
 </ul>
-{fichas}<footer><p><small>Los links llevan a la publicación en Mercado Libre. Sitio independiente, sin relación con Mercado Libre.</small></p></footer>
+{fichas}<footer><p><small>Cada link lleva a la tienda que vende el producto. Sitio independiente, sin relación con las tiendas. Muchas hacen descuento por efectivo o transferencia.</small></p></footer>
 </body>
 </html>
 """
